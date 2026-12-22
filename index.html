@@ -3,40 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>رفاعي — المساعد الذكي</title>
+<title>EMMA — المساعد الذكي</title>
 <meta name="theme-color" content="#7c3aed">
-<meta name="description" content="رفاعي، مساعد ذكي للطلبة.">
+<meta name="description" content="إيما، مساعدة ذكية للطلبة.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest-v3.webmanifest">
-<link rel="icon" href="icon-192.png?v=3">
-<link rel="apple-touch-icon" href="icon-192.png?v=3">
+<link rel="icon" href="icon-192.png?v=4">
+<link rel="apple-touch-icon" href="icon-192.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="رفاعي">
+<meta name="apple-mobile-web-app-title" content="EMMA">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; height: 100%; background: #0b0714; }
-  body { font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif; color: #e9e2ff; overflow: hidden; }
+  body { font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif; color: #e9e2ff; overflow: hidden; }
   #splash {
     position: fixed; inset: 0; z-index: 10;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-    background: radial-gradient(120% 90% at 50% 0%, #241145 0%, #0b0714 62%);
-    transition: opacity .45s ease;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: radial-gradient(120% 90% at 50% 42%, #0d0820 0%, #07040d 62%, #050309 100%);
+    transition: opacity .38s ease;
   }
   #splash.hide { opacity: 0; pointer-events: none; }
-  .logo {
-    width: 96px; height: 96px; border-radius: 24px;
-    background: #0b0714; overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 18px 40px rgba(124, 58, 237, .35);
+  /* شاشة الفتح: مشهد فضاء. العلامة جسم صغير مضيء في النص، وحواليها مدارين واسعين
+     متقاطعين على مسافتين مختلفتين، وفي كل مدار كوميت (نقطة نور بذيل بيخف).
+     النجوم في الخلفية بعمق مختلف (قريب كبير وخافت، بعيد صغير وحاد).
+     الحركة كلها transform/opacity، وكل المدد بتقسم 8 ثواني فاللهطة بتتكرر من غير قطع. */
+  .stars, .neb { position: absolute; inset: 0; pointer-events: none; }
+  .stars div { position: absolute; top: 0; left: 0; width: 1px; height: 1px; border-radius: 50%; }
+  .l1 { box-shadow: 487px 1213px 0 0.4px rgba(233,226,255,0.28),1236px 970px 0 0.5px rgba(233,226,255,0.15),26px 960px 0 0.2px rgba(233,226,255,0.22),1468px 963px 0 0.4px rgba(233,226,255,0.36),813px 1308px 0 0.7px rgba(233,226,255,0.22),310px 1071px 0 0.3px rgba(233,226,255,0.13),131px 326px 0 0.6px rgba(233,226,255,0.37),616px 63px 0 0.7px rgba(233,226,255,0.24),1218px 1472px 0 0.7px rgba(233,226,255,0.29),874px 808px 0 0.6px rgba(233,226,255,0.37),274px 748px 0 0.1px rgba(233,226,255,0.18),444px 528px 0 0.8px rgba(233,226,255,0.31),1283px 616px 0 0.3px rgba(233,226,255,0.48),1175px 718px 0 0.4px rgba(233,226,255,0.3),475px 689px 0 0.5px rgba(233,226,255,0.52),572px 1240px 0 0.5px rgba(233,226,255,0.19),668px 1109px 0 0.7px rgba(233,226,255,0.36),1461px 1342px 0 0.2px rgba(233,226,255,0.48),1174px 546px 0 0.2px rgba(233,226,255,0.15),1308px 990px 0 0.1px rgba(233,226,255,0.46),840px 308px 0 0.0px rgba(233,226,255,0.3),850px 243px 0 0.0px rgba(233,226,255,0.38),92px 773px 0 0.6px rgba(233,226,255,0.26),571px 1035px 0 0.2px rgba(233,226,255,0.14),14px 157px 0 0.1px rgba(233,226,255,0.35),404px 835px 0 0.2px rgba(233,226,255,0.23),1412px 86px 0 0.8px rgba(233,226,255,0.27),737px 283px 0 0.7px rgba(233,226,255,0.28),942px 1065px 0 0.3px rgba(233,226,255,0.49),1394px 1145px 0 0.1px rgba(233,226,255,0.54),1038px 555px 0 0.3px rgba(233,226,255,0.43),486px 616px 0 0.3px rgba(233,226,255,0.23),620px 1123px 0 0.3px rgba(233,226,255,0.46),1187px 644px 0 0.0px rgba(233,226,255,0.38),1294px 272px 0 0.0px rgba(233,226,255,0.39),954px 722px 0 0.5px rgba(233,226,255,0.27),1447px 571px 0 0.6px rgba(233,226,255,0.13),124px 1384px 0 0.0px rgba(233,226,255,0.28),1286px 934px 0 0.2px rgba(233,226,255,0.38),363px 745px 0 0.1px rgba(233,226,255,0.45),1219px 540px 0 0.2px rgba(233,226,255,0.28),55px 1165px 0 0.5px rgba(233,226,255,0.18),1024px 455px 0 0.5px rgba(233,226,255,0.24),671px 383px 0 0.5px rgba(233,226,255,0.4),198px 208px 0 0.5px rgba(233,226,255,0.53),1382px 459px 0 0.4px rgba(233,226,255,0.49),346px 163px 0 0.3px rgba(233,226,255,0.4),1164px 923px 0 0.2px rgba(233,226,255,0.46),69px 1084px 0 0.8px rgba(233,226,255,0.26),1177px 375px 0 0.7px rgba(233,226,255,0.27),1314px 175px 0 0.6px rgba(233,226,255,0.27),265px 862px 0 0.2px rgba(233,226,255,0.46),555px 951px 0 0.3px rgba(233,226,255,0.3),859px 1163px 0 0.3px rgba(233,226,255,0.52),319px 408px 0 0.0px rgba(233,226,255,0.53),1275px 1044px 0 0.3px rgba(233,226,255,0.53),1468px 454px 0 0.0px rgba(233,226,255,0.32),1357px 1062px 0 0.8px rgba(233,226,255,0.35),465px 139px 0 0.7px rgba(233,226,255,0.54),245px 500px 0 0.0px rgba(233,226,255,0.51),1420px 1049px 0 0.7px rgba(233,226,255,0.51),880px 1181px 0 0.0px rgba(233,226,255,0.33),247px 351px 0 0.4px rgba(233,226,255,0.22),40px 1075px 0 0.4px rgba(233,226,255,0.14),1253px 232px 0 0.3px rgba(233,226,255,0.23),1107px 977px 0 0.6px rgba(233,226,255,0.15),452px 404px 0 0.1px rgba(233,226,255,0.5),244px 350px 0 0.2px rgba(233,226,255,0.24),263px 15px 0 0.4px rgba(233,226,255,0.37),819px 102px 0 0.6px rgba(233,226,255,0.23),1265px 1079px 0 0.4px rgba(233,226,255,0.14),661px 3px 0 0.7px rgba(233,226,255,0.45),94px 255px 0 0.0px rgba(233,226,255,0.33),67px 1459px 0 0.1px rgba(233,226,255,0.34),646px 321px 0 0.3px rgba(233,226,255,0.27),1324px 797px 0 0.5px rgba(233,226,255,0.28),391px 673px 0 0.3px rgba(233,226,255,0.17),7px 1466px 0 0.6px rgba(233,226,255,0.46),1160px 365px 0 0.0px rgba(233,226,255,0.32),1331px 1108px 0 0.3px rgba(233,226,255,0.46),1275px 883px 0 0.0px rgba(233,226,255,0.39),1439px 645px 0 0.3px rgba(233,226,255,0.42),943px 36px 0 0.2px rgba(233,226,255,0.35),1423px 1208px 0 0.1px rgba(233,226,255,0.3),872px 266px 0 0.7px rgba(233,226,255,0.52),766px 1144px 0 0.6px rgba(233,226,255,0.23),950px 1414px 0 0.1px rgba(233,226,255,0.47),1356px 1085px 0 0.6px rgba(233,226,255,0.41),652px 1154px 0 0.4px rgba(233,226,255,0.47),1467px 10px 0 0.4px rgba(233,226,255,0.22),796px 90px 0 0.4px rgba(233,226,255,0.36),1350px 769px 0 0.1px rgba(233,226,255,0.13),248px 52px 0 0.7px rgba(233,226,255,0.41),1426px 582px 0 0.5px rgba(233,226,255,0.46),74px 1154px 0 0.4px rgba(233,226,255,0.43),218px 1135px 0 0.6px rgba(233,226,255,0.52),125px 1126px 0 0.3px rgba(233,226,255,0.36),158px 495px 0 0.8px rgba(233,226,255,0.4),930px 1261px 0 0.6px rgba(233,226,255,0.53),517px 752px 0 0.5px rgba(233,226,255,0.52),1139px 856px 0 0.8px rgba(233,226,255,0.28),481px 845px 0 0.7px rgba(233,226,255,0.54),850px 1414px 0 0.5px rgba(233,226,255,0.37),1059px 1404px 0 0.4px rgba(233,226,255,0.4),305px 332px 0 0.1px rgba(233,226,255,0.44),1430px 1059px 0 0.8px rgba(233,226,255,0.37),381px 279px 0 0.2px rgba(233,226,255,0.21),1199px 1055px 0 0.3px rgba(233,226,255,0.22),1415px 1101px 0 0.8px rgba(233,226,255,0.25),1444px 846px 0 0.5px rgba(233,226,255,0.37),547px 445px 0 0.2px rgba(233,226,255,0.24),783px 410px 0 0.1px rgba(233,226,255,0.28),659px 988px 0 0.6px rgba(233,226,255,0.18),1428px 982px 0 0.6px rgba(233,226,255,0.21),1188px 1336px 0 0.4px rgba(233,226,255,0.33),1476px 148px 0 0.7px rgba(233,226,255,0.29),93px 957px 0 0.7px rgba(233,226,255,0.5),1327px 1469px 0 0.6px rgba(233,226,255,0.15),445px 520px 0 0.2px rgba(233,226,255,0.2),529px 281px 0 0.1px rgba(233,226,255,0.42); animation: tw 8s ease-in-out infinite, d1 8s ease-in-out infinite; }
+  .l2 { box-shadow: 663px 308px 0 0.7px rgba(233,226,255,0.28),1097px 192px 0 0.7px rgba(233,226,255,0.28),1039px 439px 0 0.4px rgba(233,226,255,0.49),143px 492px 0 0.5px rgba(233,226,255,0.48),1158px 253px 0 1.2px rgba(233,226,255,0.6),1193px 126px 0 0.9px rgba(233,226,255,0.47),452px 95px 0 0.8px rgba(233,226,255,0.32),858px 295px 0 0.8px rgba(233,226,255,0.56),1147px 1396px 0 0.5px rgba(233,226,255,0.57),1308px 384px 0 0.7px rgba(233,226,255,0.55),128px 1155px 0 0.4px rgba(233,226,255,0.36),1393px 1088px 0 0.7px rgba(233,226,255,0.42),1199px 928px 0 0.7px rgba(233,226,255,0.39),368px 1431px 0 1.0px rgba(233,226,255,0.3),614px 1075px 0 0.8px rgba(233,226,255,0.44),919px 589px 0 0.9px rgba(233,226,255,0.29),1048px 856px 0 0.5px rgba(233,226,255,0.44),1001px 863px 0 0.4px rgba(233,226,255,0.62),1142px 1173px 0 1.0px rgba(233,226,255,0.7),696px 1423px 0 0.7px rgba(233,226,255,0.52),934px 140px 0 1.1px rgba(233,226,255,0.77),970px 1427px 0 0.9px rgba(233,226,255,0.28),1436px 634px 0 0.9px rgba(233,226,255,0.8),912px 582px 0 1.0px rgba(233,226,255,0.74),710px 46px 0 1.2px rgba(233,226,255,0.45),1251px 239px 0 0.8px rgba(233,226,255,0.37),588px 264px 0 1.0px rgba(233,226,255,0.47),1016px 165px 0 0.5px rgba(233,226,255,0.47),569px 280px 0 1.1px rgba(233,226,255,0.73),570px 1446px 0 0.7px rgba(233,226,255,0.45),779px 472px 0 0.5px rgba(233,226,255,0.35),475px 1348px 0 0.6px rgba(233,226,255,0.52),1206px 373px 0 0.6px rgba(233,226,255,0.25),858px 1094px 0 0.7px rgba(233,226,255,0.56),257px 1414px 0 1.1px rgba(233,226,255,0.77),1341px 1384px 0 1.0px rgba(233,226,255,0.5),1393px 1145px 0 0.7px rgba(233,226,255,0.47),212px 986px 0 0.9px rgba(233,226,255,0.28),137px 427px 0 0.8px rgba(233,226,255,0.31),1230px 107px 0 0.5px rgba(233,226,255,0.56),1098px 207px 0 1.2px rgba(233,226,255,0.59),144px 425px 0 0.9px rgba(233,226,255,0.33),516px 711px 0 0.9px rgba(233,226,255,0.51),236px 999px 0 1.2px rgba(233,226,255,0.51),990px 638px 0 0.5px rgba(233,226,255,0.31),701px 542px 0 0.8px rgba(233,226,255,0.63),1057px 47px 0 0.6px rgba(233,226,255,0.77),740px 300px 0 1.0px rgba(233,226,255,0.75),1081px 610px 0 1.2px rgba(233,226,255,0.72),1425px 534px 0 0.8px rgba(233,226,255,0.75),728px 456px 0 0.8px rgba(233,226,255,0.68),675px 1303px 0 0.6px rgba(233,226,255,0.7),399px 490px 0 1.1px rgba(233,226,255,0.66),464px 409px 0 0.8px rgba(233,226,255,0.45),59px 57px 0 1.0px rgba(233,226,255,0.51),396px 1418px 0 0.9px rgba(233,226,255,0.44);
+        animation: twb 4s ease-in-out infinite, d2 4s ease-in-out infinite; }
+  .l3 { box-shadow: 926px 1146px 0 3.4px rgba(233,226,255,0.3),925px 1040px 0 3.4px rgba(233,226,255,0.18),1048px 974px 0 3.0px rgba(233,226,255,0.31),192px 914px 0 2.5px rgba(233,226,255,0.16),1420px 1299px 0 2.1px rgba(233,226,255,0.35),927px 1339px 0 3.2px rgba(233,226,255,0.28),1276px 30px 0 3.3px rgba(233,226,255,0.15),73px 389px 0 3.4px rgba(233,226,255,0.27),950px 668px 0 2.7px rgba(233,226,255,0.32),1063px 478px 0 3.0px rgba(233,226,255,0.24);
+        animation: tw 8s ease-in-out infinite -2s, d3 8s ease-in-out infinite; }
+  .l4 { box-shadow: 1069px 461px 0 0.2px rgba(233,226,255,0.35),1106px 579px 0 0.1px rgba(233,226,255,0.11),786px 414px 0 0.8px rgba(233,226,255,0.32),1401px 620px 0 0.4px rgba(233,226,255,0.45),127px 460px 0 0.9px rgba(233,226,255,0.29),1404px 412px 0 0.5px rgba(233,226,255,0.41),1308px 368px 0 0.9px rgba(233,226,255,0.32),1228px 493px 0 0.8px rgba(233,226,255,0.38),688px 416px 0 0.8px rgba(233,226,255,0.22),977px 495px 0 0.8px rgba(233,226,255,0.4),489px 457px 0 1.0px rgba(233,226,255,0.12),131px 583px 0 0.2px rgba(233,226,255,0.31),1137px 542px 0 0.3px rgba(233,226,255,0.22),349px 442px 0 0.9px rgba(233,226,255,0.3),558px 676px 0 0.0px rgba(233,226,255,0.36),970px 579px 0 0.7px rgba(233,226,255,0.21),153px 509px 0 0.6px rgba(233,226,255,0.28),283px 403px 0 0.7px rgba(233,226,255,0.44),1208px 629px 0 1.0px rgba(233,226,255,0.34),434px 646px 0 1.0px rgba(233,226,255,0.21),646px 687px 0 0.1px rgba(233,226,255,0.37),513px 564px 0 0.4px rgba(233,226,255,0.13),174px 550px 0 1.0px rgba(233,226,255,0.3),604px 429px 0 0.9px rgba(233,226,255,0.31),996px 376px 0 0.1px rgba(233,226,255,0.26),447px 513px 0 0.3px rgba(233,226,255,0.17),745px 597px 0 0.5px rgba(233,226,255,0.12),673px 533px 0 0.2px rgba(233,226,255,0.44),473px 342px 0 0.8px rgba(233,226,255,0.21),728px 671px 0 0.1px rgba(233,226,255,0.14),21px 357px 0 0.8px rgba(233,226,255,0.26),912px 491px 0 0.1px rgba(233,226,255,0.29),927px 414px 0 0.8px rgba(233,226,255,0.26),673px 664px 0 0.3px rgba(233,226,255,0.28),1432px 515px 0 0.3px rgba(233,226,255,0.17),202px 602px 0 0.8px rgba(233,226,255,0.44),932px 502px 0 0.6px rgba(233,226,255,0.4),251px 436px 0 0.1px rgba(233,226,255,0.29),385px 551px 0 0.9px rgba(233,226,255,0.3),853px 548px 0 0.0px rgba(233,226,255,0.36),694px 440px 0 0.6px rgba(233,226,255,0.4),666px 347px 0 0.3px rgba(233,226,255,0.29),498px 583px 0 0.3px rgba(233,226,255,0.13),861px 402px 0 0.2px rgba(233,226,255,0.23),437px 585px 0 0.8px rgba(233,226,255,0.13),896px 484px 0 0.4px rgba(233,226,255,0.28),315px 574px 0 0.9px rgba(233,226,255,0.27),576px 627px 0 0.4px rgba(233,226,255,0.32),345px 577px 0 0.5px rgba(233,226,255,0.29),907px 569px 0 0.8px rgba(233,226,255,0.2),496px 426px 0 0.6px rgba(233,226,255,0.22),157px 484px 0 0.9px rgba(233,226,255,0.23),348px 422px 0 0.9px rgba(233,226,255,0.26),304px 610px 0 0.7px rgba(233,226,255,0.21),666px 511px 0 0.1px rgba(233,226,255,0.39),1339px 507px 0 0.9px rgba(233,226,255,0.19),443px 547px 0 0.4px rgba(233,226,255,0.19),161px 371px 0 1.0px rgba(233,226,255,0.33),646px 494px 0 0.4px rgba(233,226,255,0.33),827px 417px 0 0.3px rgba(233,226,255,0.21),332px 538px 0 0.4px rgba(233,226,255,0.41),401px 506px 0 0.6px rgba(233,226,255,0.23),932px 465px 0 0.1px rgba(233,226,255,0.3),904px 600px 0 0.1px rgba(233,226,255,0.18),892px 539px 0 0.5px rgba(233,226,255,0.4),1418px 603px 0 0.3px rgba(233,226,255,0.24),438px 462px 0 0.4px rgba(233,226,255,0.44),986px 446px 0 1.0px rgba(233,226,255,0.27),541px 508px 0 0.0px rgba(233,226,255,0.14),903px 488px 0 0.9px rgba(233,226,255,0.4),1323px 438px 0 0.3px rgba(233,226,255,0.3),1326px 497px 0 0.5px rgba(233,226,255,0.29),146px 506px 0 0.9px rgba(233,226,255,0.43),1026px 539px 0 0.4px rgba(233,226,255,0.27),674px 601px 0 0.2px rgba(233,226,255,0.31),232px 472px 0 0.8px rgba(233,226,255,0.4),235px 529px 0 0.4px rgba(233,226,255,0.14),944px 443px 0 0.2px rgba(233,226,255,0.38),96px 525px 0 0.6px rgba(233,226,255,0.37),287px 480px 0 0.3px rgba(233,226,255,0.33),620px 437px 0 0.4px rgba(233,226,255,0.32),212px 519px 0 0.5px rgba(233,226,255,0.21),940px 626px 0 0.5px rgba(233,226,255,0.26),1244px 579px 0 0.7px rgba(233,226,255,0.31),1364px 551px 0 0.7px rgba(233,226,255,0.4),1171px 490px 0 0.9px rgba(233,226,255,0.36),174px 456px 0 0.5px rgba(233,226,255,0.24),1382px 339px 0 0.2px rgba(233,226,255,0.28),829px 515px 0 0.3px rgba(233,226,255,0.18),650px 442px 0 0.8px rgba(233,226,255,0.17),202px 539px 0 0.4px rgba(233,226,255,0.23),894px 431px 0 0.2px rgba(233,226,255,0.14),11px 571px 0 0.4px rgba(233,226,255,0.25),1446px 345px 0 0.6px rgba(233,226,255,0.43),31px 319px 0 0.7px rgba(233,226,255,0.21),1364px 514px 0 1.0px rgba(233,226,255,0.23),1246px 409px 0 0.6px rgba(233,226,255,0.42),226px 370px 0 0.9px rgba(233,226,255,0.26),313px 530px 0 0.0px rgba(233,226,255,0.23),1346px 516px 0 0.1px rgba(233,226,255,0.17),288px 387px 0 0.3px rgba(233,226,255,0.27),864px 413px 0 0.3px rgba(233,226,255,0.36),915px 515px 0 0.2px rgba(233,226,255,0.14),1059px 570px 0 0.3px rgba(233,226,255,0.26),1041px 337px 0 0.7px rgba(233,226,255,0.43),434px 501px 0 0.0px rgba(233,226,255,0.14),82px 459px 0 0.5px rgba(233,226,255,0.16),1179px 507px 0 0.6px rgba(233,226,255,0.27),66px 553px 0 0.4px rgba(233,226,255,0.28),953px 434px 0 0.8px rgba(233,226,255,0.12),182px 497px 0 0.8px rgba(233,226,255,0.33),318px 640px 0 0.2px rgba(233,226,255,0.22),335px 648px 0 0.3px rgba(233,226,255,0.18),939px 428px 0 0.3px rgba(233,226,255,0.36),1446px 530px 0 0.9px rgba(233,226,255,0.43),951px 583px 0 0.6px rgba(233,226,255,0.35),1082px 648px 0 0.0px rgba(233,226,255,0.36),622px 667px 0 0.1px rgba(233,226,255,0.31),1024px 582px 0 0.4px rgba(233,226,255,0.27),1225px 465px 0 0.9px rgba(233,226,255,0.39),972px 456px 0 0.4px rgba(233,226,255,0.37),1132px 468px 0 0.2px rgba(233,226,255,0.28),151px 484px 0 0.3px rgba(233,226,255,0.16),920px 504px 0 0.3px rgba(233,226,255,0.37),565px 423px 0 0.9px rgba(233,226,255,0.24),1387px 353px 0 0.8px rgba(233,226,255,0.24),1382px 501px 0 0.5px rgba(233,226,255,0.14),1298px 625px 0 0.9px rgba(233,226,255,0.28),1439px 476px 0 0.5px rgba(233,226,255,0.36),66px 533px 0 0.9px rgba(233,226,255,0.22),1257px 538px 0 0.6px rgba(233,226,255,0.41),559px 395px 0 0.3px rgba(233,226,255,0.43),122px 552px 0 0.0px rgba(233,226,255,0.3),456px 463px 0 0.1px rgba(233,226,255,0.26),644px 464px 0 0.0px rgba(233,226,255,0.2),526px 441px 0 0.2px rgba(233,226,255,0.1),864px 456px 0 0.7px rgba(233,226,255,0.35),1175px 351px 0 0.6px rgba(233,226,255,0.29),1090px 395px 0 0.3px rgba(233,226,255,0.3),341px 442px 0 0.6px rgba(233,226,255,0.4),229px 585px 0 0.8px rgba(233,226,255,0.23),584px 519px 0 0.0px rgba(233,226,255,0.43),1103px 465px 0 0.1px rgba(233,226,255,0.36),1007px 377px 0 0.5px rgba(233,226,255,0.28),934px 471px 0 0.0px rgba(233,226,255,0.21),395px 445px 0 0.9px rgba(233,226,255,0.3),407px 479px 0 0.3px rgba(233,226,255,0.4),440px 421px 0 1.0px rgba(233,226,255,0.23),1363px 301px 0 0.1px rgba(233,226,255,0.27),614px 499px 0 0.4px rgba(233,226,255,0.25);
+        animation: tw 8s ease-in-out infinite -4s, d2 8s ease-in-out infinite; }
+  @keyframes tw  { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+  @keyframes twb { 0%, 100% { opacity: 1; } 50% { opacity: .38; } }
+  @keyframes d1 { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(2px,-3px); } }
+  @keyframes d2 { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(-4px,3px); } }
+  @keyframes d3 { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(6px,-5px); } }
+  .neb { background:
+      radial-gradient(820px 560px at 20% 14%, rgba(124,58,237,.20), rgba(7,4,13,0) 62%),
+      radial-gradient(760px 520px at 82% 86%, rgba(37,99,235,.17), rgba(7,4,13,0) 64%); }
+  @keyframes breathe { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+  .system { position: relative; width: 86vmin; height: 86vmin;
+            display: flex; align-items: center; justify-content: center; }
+  .halo { position: absolute; left: 50%; top: 50%; width: 82vmin; height: 82vmin;
+          margin: -41vmin 0 0 -41vmin; border-radius: 50%;
+          background: radial-gradient(circle, rgba(139,92,246,.34) 0%, rgba(59,130,246,.11) 44%,
+                      rgba(7,4,13,0) 70%); }
+  .scene { position: absolute; inset: 0; transform-style: flat;
+           perspective: 820px; perspective-origin: 50% 50%;
+           will-change: transform; backface-visibility: hidden;
+           animation: sway 8s ease-in-out infinite; }
+  @keyframes sway {
+    0%   { transform: rotateY(-10deg) rotateZ(-2deg); }
+    50%  { transform: rotateY(10deg) rotateZ(2deg); }
+    100% { transform: rotateY(-10deg) rotateZ(-2deg); }
   }
-  .name { font-size: 20px; font-weight: 700; }
+  .orbit { position: absolute; border-radius: 50%;
+           will-change: transform; backface-visibility: hidden; }
+  .orbit::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 1.8px solid transparent;
+    background: conic-gradient(from 0deg, rgba(59,130,246,0) 0deg, rgba(96,165,250,.55) 70deg,
+      #a78bfa 150deg, rgba(59,130,246,.35) 250deg, rgba(124,58,237,0) 330deg,
+      rgba(59,130,246,0) 360deg) border-box;
+    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: .30; }
+  .runner { position: absolute; inset: 0; border-radius: 50%;
+            will-change: transform; backface-visibility: hidden; }
+  @keyframes go { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .trail { position: absolute; inset: 0; border-radius: 50%;
+    border: 2.4px solid transparent;
+    background: conic-gradient(from -166deg,
+      rgba(59,130,246,0) 0deg, rgba(96,165,250,.5) 104deg,
+      rgba(233,226,255,.95) 160deg, rgba(233,226,255,0) 166deg,
+      rgba(59,130,246,0) 360deg) border-box;
+    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    mask-composite: exclude; }
+  .dot { position: absolute; top: 0; left: 50%; width: 10px; height: 10px;
+         margin: -5px 0 0 -5px; border-radius: 50%;
+         background: radial-gradient(circle, #fff 0%, #e9e2ff 34%, rgba(139,92,246,.9) 74%);
+         box-shadow: 0 0 10px rgba(233,226,255,1), 0 0 26px rgba(139,92,246,.9),
+                     0 0 46px rgba(124,58,237,.55); }
+  .logo { width: 21.5vmin; height: 21.5vmin; border-radius: 5.6vmin; background: #0b0714;
+          overflow: hidden; position: relative; z-index: 3;
+          box-shadow: 0 0 0 1px rgba(196,181,253,.14), 0 0 34px rgba(124,58,237,.55),
+                     0 18px 50px rgba(124,58,237,.45); }
+  .logo img { width: 100%; height: 100%; display: block; }
+  /* B: مدارين متقاطعين على مسافتين مختلفتين، كوميت في كل واحد */
+  .orbit.o1 { inset: 23%; transform: rotateX(54deg) rotateY(20deg) rotateZ(28deg); }
+  .orbit.o2 { inset: 1.5%;  transform: rotateX(64deg) rotateY(-22deg) rotateZ(-14deg); }
+  .o1 .runner { animation: go 8s linear infinite; }
+  .o2 .runner { animation: go 4s linear infinite reverse; }
+  .name {
+    font-family: 'Noto Sans Arabic', 'Cairo', 'Segoe UI', system-ui, sans-serif;
+    font-size: 16px; font-weight: 600; letter-spacing: normal;
+    color: #cbb8ff; opacity: 0;
+    animation: fadein .5s ease .32s forwards;
+  }
   .msg { font-size: 13px; color: #9a8fc4; min-height: 18px; }
-  .ring {
-    width: 26px; height: 26px; border-radius: 50%;
-    border: 3px solid rgba(168, 85, 247, .25); border-top-color: #b06bff;
-    animation: spin .9s linear infinite;
-  }
   @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes breathe { 0%,100% { opacity: .55; transform: scale(.97); } 50% { opacity: 1; transform: scale(1.03); } }
+  @keyframes fadein { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .scene, .runner, .stars div, .halo { animation: none; }
+    .name { animation: none; opacity: 1; }
+  }
   .manual {
     font-size: 13px; color: #c9b8ff; text-decoration: none;
     border: 1px solid rgba(192, 132, 252, .4); padding: 9px 16px; border-radius: 999px;
@@ -51,15 +130,23 @@
 
 <iframe id="app"
         src="https://ritar-bot-hsmfrrnqldh3yxennccvwn.streamlit.app/?embed=true"
-        title="رفاعي"
+        title="إيما"
         allow="microphone; autoplay; clipboard-write; fullscreen"
         allowfullscreen></iframe>
 
 <div id="splash">
-  <div class="logo"><img src="icon-192.png?v=3" alt=""></div>
-  <div class="name">رفاعي</div>
-  <div class="ring"></div>
-  <div class="msg" id="msg">بنفتح رفاعي…</div>
+  <div class="stars"><div class="l1"></div><div class="l2"></div><div class="l3"></div></div>
+  <div class="neb"></div>
+  <div class="system">
+    <div class="halo"></div>
+    <div class="scene">
+      <div class="orbit o1"><div class="runner"><div class="trail"></div><div class="dot"></div></div></div>
+      <div class="orbit o2"><div class="runner"><div class="trail"></div><div class="dot"></div></div></div>
+    </div>
+    <div class="logo"><img src="icon-192.png?v=4" alt=""></div>
+  </div>
+  <div class="name">إيما</div>
+  <div class="msg" id="msg"></div>
   <a class="manual" id="manual" href="https://ritar-bot-hsmfrrnqldh3yxennccvwn.streamlit.app/">لو ما فتحش، اضغط هنا</a>
 </div>
 
@@ -81,7 +168,7 @@
 
     frame.addEventListener('load', function () {
       var waited = Date.now() - started;
-      setTimeout(reveal, Math.max(0, 1200 - waited));
+      setTimeout(reveal, Math.max(0, 1400 - waited));
     });
     frame.addEventListener('error', function () {
       window.location.replace('https://ritar-bot-hsmfrrnqldh3yxennccvwn.streamlit.app/');

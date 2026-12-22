@@ -1,7 +1,7 @@
 {
- "name": "رفاعي — المساعد الذكي",
- "short_name": "Rifai",
- "description": "رفاعي، مساعد ذكي للطلبة.",
+ "name": "EMMA — مساعدة ذكية للطلبة",
+ "short_name": "EMMA",
+ "description": "إيما، مساعدة ذكية للطلبة.",
  "lang": "ar",
  "dir": "rtl",
  "start_url": "./",

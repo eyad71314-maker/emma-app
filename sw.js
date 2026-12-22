@@ -1,6 +1,6 @@
-const CACHE = 'rifai-shell-v5';
+const CACHE = 'emma-shell-v7';
 const SHELL = ['./', './index.html', './manifest-v3.webmanifest',
-  './icon-192.png?v=3', './icon-512.png?v=3', './icon-maskable-512.png?v=3'];
+  './icon-192.png?v=4', './icon-512.png?v=4', './icon-maskable-512.png?v=4'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}));
